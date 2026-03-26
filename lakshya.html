@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>System Breach</title>
+<style>
+    body {
+        margin: 0;
+        background: black;
+        color: #00ff00;
+        font-family: monospace;
+        overflow: hidden;
+    }
+
+    #terminal {
+        padding: 20px;
+        font-size: 18px;
+        white-space: pre-line;
+    }
+
+    .blink {
+        animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+        50% { opacity: 0; }
+    }
+
+    #progressBar {
+        width: 100%;
+        background: #111;
+        margin-top: 20px;
+        height: 20px;
+        border: 1px solid #00ff00;
+    }
+
+    #progress {
+        width: 0%;
+        height: 100%;
+        background: #00ff00;
+    }
+
+    #finalMessage {
+        display: none;
+        text-align: center;
+        font-size: 30px;
+        margin-top: 50px;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 10px 20px;
+        background: black;
+        color: #00ff00;
+        border: 1px solid #00ff00;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<div id="terminal"></div>
+
+<div id="progressBar">
+    <div id="progress"></div>
+</div>
+
+<div id="finalMessage"></div>
+
+<script>
+const terminal = document.getElementById("terminal");
+const progress = document.getElementById("progress");
+const finalMessage = document.getElementById("finalMessage");
+
+const lines = [
+    "Initializing hack protocol...",
+    "Connecting to server...",
+    "Bypassing firewall...",
+    "Accessing personal files...",
+    "Decrypting passwords...",
+    "Downloading data...",
+];
+
+let i = 0;
+
+function typeLine() {
+    if (i < lines.length) {
+        terminal.innerHTML += lines[i] + "\n";
+        i++;
+        setTimeout(typeLine, 1200);
+    }
+}
+
+typeLine();
+
+// Fake IP generator
+function randomIP() {
+    return `${rand(1,255)}.${rand(1,255)}.${rand(1,255)}.${rand(1,255)}`;
+}
+
+function rand(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+// Add fake IP info
+setTimeout(() => {
+    terminal.innerHTML += "\nTarget IP: " + randomIP();
+}, 3000);
+
+// Progress bar animation
+let width = 0;
+let interval = setInterval(() => {
+    if (width >= 100) {
+        clearInterval(interval);
+        showFinal();
+    } else {
+        width++;
+        progress.style.width = width + "%";
+    }
+}, 120);
+
+// Final prank reveal
+function showFinal() {
+    document.getElementById("progressBar").style.display = "none";
+    terminal.innerHTML += "\n\nACCESS GRANTED\n";
+
+    setTimeout(() => {
+        finalMessage.style.display = "block";
+        finalMessage.innerHTML = `
+            👉👌 shikhar teri mai ko xodu ! <br>
+            
+        `;
+    }, 2000);
+}
+
+// Screen flicker effect
+setInterval(() => {
+    document.body.style.opacity = (Math.random() > 0.9) ? "0.8" : "1";
+}, 100);
+</script>
+
+</body>
+</html>
